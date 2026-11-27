@@ -179,7 +179,7 @@ namespace materials {
                 this.register(new PickingListEditServiceMapping());
                 this.register(new InventoryTransferRequestChooseServiceMapping());
                 this.register(new InventoryTransferRequestLinkServiceMapping());
-                this.register(new InventoryTransferEditServiceMapping());
+                this.register(new InventoryTransferRequestEditServiceMapping());
                 if (config.get(config.CONFIG_ITEM_ENABLE_MATERIAL_RESERVATION_CHOOSE_REPORT, false)) {
                     this.register(new MaterialOrderedReservationTargetReportServiceMapping());
                     this.register(new MaterialOrderedReservationSourceReportServiceMapping());
