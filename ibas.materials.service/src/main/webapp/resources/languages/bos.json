@@ -541,6 +541,8 @@
         "bo_material_purchaseweightunit": "Purchase - Weight Unit",
         "bo_material_purchasewidth": "Purchase - Width",
         "bo_material_qcschema": "QC Schema",
+        "bo_material_taxclasscode": "Tax Classification Code",
+        "bo_material_invoiceitemname": "Invoice Item Name",
         "bo_material_referenced": "Referenced",
         "bo_material_remarks": "Remarks",
         "bo_material_reserveexcessordered": "Reserve excess order quantity",

@@ -443,7 +443,6 @@ namespace materials {
                 this.setProperty(Material.PROPERTY_SALESUOM_NAME, value);
             }
 
-
             /** 映射的属性名称-生产单位 */
             static PROPERTY_PRODUCTIONUOM_NAME: string = "ProductionUOM";
             /** 获取-生产单位 */
@@ -1136,6 +1135,28 @@ namespace materials {
                 this.setProperty(Material.PROPERTY_QCSCHEMA_NAME, value);
             }
 
+            /** 映射的属性名称-税收分类编码 */
+            static PROPERTY_TAXCLASSCODE_NAME: string = "TaxClassCode";
+            /** 获取-税收分类编码 */
+            get taxClassCode(): string {
+                return this.getProperty<string>(Material.PROPERTY_TAXCLASSCODE_NAME);
+            }
+            /** 设置-税收分类编码 */
+            set taxClassCode(value: string) {
+                this.setProperty(Material.PROPERTY_TAXCLASSCODE_NAME, value);
+            }
+
+            /** 映射的属性名称-开票商品名称 */
+            static PROPERTY_INVOICEITEMNAME_NAME: string = "InvoiceItemName";
+            /** 获取-开票商品名称 */
+            get invoiceItemName(): string {
+                return this.getProperty<string>(Material.PROPERTY_INVOICEITEMNAME_NAME);
+            }
+            /** 设置-开票商品名称 */
+            set invoiceItemName(value: string) {
+                this.setProperty(Material.PROPERTY_INVOICEITEMNAME_NAME, value);
+            }
+
             /** 初始化数据 */
             protected init(): void {
                 this.objectCode = ibas.config.applyVariables(Material.BUSINESS_OBJECT_CODE);
@@ -1157,11 +1178,7 @@ namespace materials {
             }
             /** 可用量（库存 + 已订购 - 已承诺） */
             onAvailable(): number {
-                return ibas.numbers.round(
-                    ibas.numbers.valueOf(this.onHand)
-                    + ibas.numbers.valueOf(this.onOrdered)
-                    - ibas.numbers.valueOf(this.onCommited)
-                );
+                return ibas.numbers.round(ibas.numbers.valueOf(this.onHand) + ibas.numbers.valueOf(this.onOrdered) - ibas.numbers.valueOf(this.onCommited));
             }
         }
 
@@ -1341,11 +1358,8 @@ namespace materials {
 
             /** 可用量（库存 + 已订购 - 已承诺） */
             onAvailable(): number {
-                return ibas.numbers.valueOf(this.onHand)
-                    + ibas.numbers.valueOf(this.onOrdered)
-                    - ibas.numbers.valueOf(this.onCommited);
+                return ibas.numbers.valueOf(this.onHand) + ibas.numbers.valueOf(this.onOrdered) - ibas.numbers.valueOf(this.onCommited);
             }
-
         }
         /** 物料价格 */
         export class MaterialPrice extends ibas.BusinessObject<MaterialPrice> implements IMaterialPrice {

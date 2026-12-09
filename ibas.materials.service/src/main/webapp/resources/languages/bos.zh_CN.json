@@ -541,6 +541,8 @@
         "bo_material_purchaseweightunit": "采购-重量单位",
         "bo_material_purchasewidth": "采购-宽",
         "bo_material_qcschema": "质检方案",
+        "bo_material_taxclasscode": "税收分类编码",
+        "bo_material_invoiceitemname": "开票商品名称",
         "bo_material_referenced": "已引用",
         "bo_material_remarks": "备注",
         "bo_material_reserveexcessordered": "预留可超订购量",
