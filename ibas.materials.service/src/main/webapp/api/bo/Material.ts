@@ -9,7 +9,6 @@ namespace materials {
     export namespace bo {
         /** 物料 */
         export interface IMaterial extends ibas.IBOMasterData, ibas.IBOUserFields {
-
             /** 编码 */
             code: string;
 
@@ -290,13 +289,18 @@ namespace materials {
             /** 质检方案 */
             qcSchema: string;
 
+            /** 税收分类编码 */
+            taxClassCode: string;
+
+            /** 开票商品名称 */
+            invoiceItemName: string;
+
             /** 可用量（库存+已订购-已承诺） */
             onAvailable(): number;
         }
 
         /** 物料数量 */
         export interface IMaterialQuantity {
-
             /** 物料编码 */
             itemCode: string;
 
@@ -339,7 +343,6 @@ namespace materials {
 
         /** 物料价格 */
         export interface IMaterialPrice {
-
             /** 价格来源 */
             source: string;
 
@@ -363,7 +366,6 @@ namespace materials {
 
             /** 含税 */
             taxed: ibas.emYesNo;
-
         }
     }
 }

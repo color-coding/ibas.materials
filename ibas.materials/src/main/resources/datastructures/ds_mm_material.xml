@@ -104,6 +104,8 @@
     <Property Name="DataOwner" Description="数据所有者" DataType="Numeric" DataSubType="Default" EditSize="8" Mapped="DataOwner"/>
     <Property Name="Organization" Description="数据所属组织" DataType="Alphanumeric" DataSubType="Default" EditSize="8" Mapped="OrgCode"/>
     <Property Name="QCSchema" Description="质检方案" DataType="Alphanumeric" DataSubType="Default" EditSize="120" Mapped="QCSchema"/>
+    <Property Name="TaxClassCode" Description="税收分类编码" DataType="Alphanumeric" DataSubType="Default" EditSize="50" Mapped="TaxCode"/>
+    <Property Name="InvoiceItemName" Description="开票商品名称" DataType="Alphanumeric" DataSubType="Default" EditSize="100" Mapped="InvItemName"/>
     <Index ShortName="MATERIAL_GROUP" Description="物料分组索引">
       <IndexProperty Name="Group" />
       <IndexProperty Name="ItemType" />

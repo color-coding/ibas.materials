@@ -829,6 +829,68 @@ public class Material extends MaterialBase<Material> implements IMaterial, IData
 		this.setProperty(PROPERTY_QCSCHEMA, value);
 	}
 
+	/**
+	 * 属性名称-税收分类编码
+	 */
+	private static final String PROPERTY_TAXCLASSCODE_NAME = "TaxClassCode";
+
+	/**
+	 * 税收分类编码 属性
+	 */
+	@DbField(name = "TaxCode", type = DataType.ALPHANUMERIC, table = DB_TABLE_NAME)
+	public static final IPropertyInfo<String> PROPERTY_TAXCLASSCODE = registerProperty(PROPERTY_TAXCLASSCODE_NAME,
+			String.class, MY_CLASS);
+
+	/**
+	 * 获取-税收分类编码
+	 *
+	 * @return 值
+	 */
+	@XmlElement(name = PROPERTY_TAXCLASSCODE_NAME)
+	public final String getTaxClassCode() {
+		return this.getProperty(PROPERTY_TAXCLASSCODE);
+	}
+
+	/**
+	 * 设置-税收分类编码
+	 *
+	 * @param value 值
+	 */
+	public final void setTaxClassCode(String value) {
+		this.setProperty(PROPERTY_TAXCLASSCODE, value);
+	}
+
+	/**
+	 * 属性名称-开票商品名称
+	 */
+	private static final String PROPERTY_INVOICEITEMNAME_NAME = "InvoiceItemName";
+
+	/**
+	 * 开票商品名称 属性
+	 */
+	@DbField(name = "InvItemName", type = DataType.ALPHANUMERIC, table = DB_TABLE_NAME)
+	public static final IPropertyInfo<String> PROPERTY_INVOICEITEMNAME = registerProperty(PROPERTY_INVOICEITEMNAME_NAME,
+			String.class, MY_CLASS);
+
+	/**
+	 * 获取-开票商品名称
+	 *
+	 * @return 值
+	 */
+	@XmlElement(name = PROPERTY_INVOICEITEMNAME_NAME)
+	public final String getInvoiceItemName() {
+		return this.getProperty(PROPERTY_INVOICEITEMNAME);
+	}
+
+	/**
+	 * 设置-开票商品名称
+	 *
+	 * @param value 值
+	 */
+	public final void setInvoiceItemName(String value) {
+		this.setProperty(PROPERTY_INVOICEITEMNAME, value);
+	}
+
 	@Override
 	public void setSeriesValue(Object value) {
 		this.setCode((String) value);

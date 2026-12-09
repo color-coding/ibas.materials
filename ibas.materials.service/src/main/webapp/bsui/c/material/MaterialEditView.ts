@@ -237,6 +237,20 @@ namespace materials {
                                                             maxLength: 100
                                                         }),
                                                     }),
+                                                    new sap.m.Label("", { text: ibas.i18n.prop("bo_material_taxclasscode") }),
+                                                    new sap.extension.m.Input("", {}).bindProperty("bindingValue", {
+                                                        path: "taxClassCode",
+                                                        type: new sap.extension.data.Alphanumeric({
+                                                            maxLength: 50
+                                                        })
+                                                    }),
+                                                    new sap.m.Label("", { text: ibas.i18n.prop("bo_material_invoiceitemname") }),
+                                                    new sap.extension.m.Input("", {}).bindProperty("bindingValue", {
+                                                        path: "invoiceItemName",
+                                                        type: new sap.extension.data.Alphanumeric({
+                                                            maxLength: 100
+                                                        })
+                                                    }),
                                                     new sap.m.Toolbar("", { visible: false }),
                                                     new sap.m.Label("", { text: ibas.i18n.prop("bo_material_serialmanagement") }),
                                                     new sap.extension.m.EnumSelect("", {

@@ -1552,6 +1552,34 @@ public interface IMaterial extends IBOMasterData {
 	void setQCSchema(String value);
 
 	/**
+	 * 获取-税收分类编码
+	 *
+	 * @return 值
+	 */
+	String getTaxClassCode();
+
+	/**
+	 * 设置-税收分类编码
+	 *
+	 * @param value 值
+	 */
+	void setTaxClassCode(String value);
+
+	/**
+	 * 获取-开票商品名称
+	 *
+	 * @return 值
+	 */
+	String getInvoiceItemName();
+
+	/**
+	 * 设置-开票商品名称
+	 *
+	 * @param value 值
+	 */
+	void setInvoiceItemName(String value);
+
+	/**
 	 * 获取-可用数量（库存数+已订购-已承诺）
 	 * 
 	 * @return
