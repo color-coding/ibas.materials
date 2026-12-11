@@ -644,8 +644,7 @@ namespace materials {
                                             })
                                         );
                                         that.tablePrices.getColumns()[4].setTemplate(
-                                            new component.CurrencySelect("", {
-                                            }).bindProperty("bindingValue", {
+                                            new sap.extension.m.CurrencySelect("", { columnRatio: "1:2" }).bindProperty("bindingValue", {
                                                 path: "currency",
                                                 type: new sap.extension.data.Alphanumeric()
                                             })

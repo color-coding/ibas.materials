@@ -363,57 +363,6 @@ namespace materials {
                 }
             });
             /**
-             * 组织数据-输入框
-             */
-            sap.extension.m.SelectionInput.extend("materials.ui.component.TaxGroupInput", {
-                metadata: {
-                    properties: {
-                        /** 显示选择钮 */
-                        showValueHelp: { type: "boolean", defaultValue: true },
-                    },
-                    events: {}
-                },
-                renderer: {},
-                /** 重构设置 */
-                applySettings(this: TaxGroupInput): TaxGroupInput {
-                    sap.extension.m.SelectionInput.prototype.applySettings.apply(this, arguments);
-                    let boRepository: ibas.BORepositoryApplication = this.getRepository();
-                    if (ibas.objects.isNull(boRepository)) {
-                        boRepository = sap.extension.variables.get(TaxGroupInput, "repository");
-                        if (ibas.objects.isNull(boRepository)) {
-                            boRepository = new accounting.bo.BORepositoryAccounting();
-                            sap.extension.variables.set(boRepository, TaxGroupInput, "repository");
-                        }
-                        this.setRepository(boRepository);
-                    }
-                    let dataInfo: sap.extension.repository.IDataInfo = this.getDataInfo();
-                    if (ibas.objects.isNull(dataInfo)) {
-                        dataInfo = sap.extension.variables.get(TaxGroupInput, "dataInfo");
-                        if (ibas.objects.isNull(dataInfo)) {
-                            dataInfo = {
-                                type: accounting.bo.TaxGroup,
-                                key: "Code",
-                                text: "Name",
-                            };
-                            sap.extension.variables.set(dataInfo, TaxGroupInput, "dataInfo");
-                        }
-                        this.setDataInfo(dataInfo);
-                    }
-                    let criteria: ibas.ICriteria | ibas.ICondition[] | Function = this.getCriteria();
-                    if (ibas.objects.isNull(criteria)) {
-                        criteria = sap.extension.variables.get(TaxGroupInput, "criteria");
-                        if (ibas.objects.isNull(criteria)) {
-                            criteria = [
-                                new ibas.Condition("Activated", ibas.emConditionOperation.EQUAL, ibas.emYesNo.YES.toString())
-                            ];
-                            sap.extension.variables.set(criteria, TaxGroupInput, "criteria");
-                        }
-                        this.setCriteria(criteria);
-                    }
-                    return this;
-                }
-            });
-            /**
              * 物料规格-输入框
              */
             sap.extension.core.EditableControl.extend("materials.ui.component.SpecificationInput", {
@@ -614,72 +563,6 @@ namespace materials {
                     }
                 }
             });
-            /**
-             * 货币选择-选择框
-             */
-            sap.extension.m.Select.extend("materials.ui.component.CurrencySelect", {
-                metadata: {
-                    properties: {
-                        /** 比例 */
-                        columnRatio: { type: "string", defaultValue: "1:2" },
-                    },
-                    events: {
-                    },
-                },
-                renderer: {
-                },
-                /** 加载可选值 */
-                loadItems(this: CurrencySelect): CurrencySelect {
-                    if (this.getItems().length > 0) {
-                        return this;
-                    }
-                    if (CURRENCY_CACHE?.length > 0) {
-                        let deCurrency: string = ibas.config.get(ibas.CONFIG_ITEM_DEFAULT_CURRENCY, "");
-                        for (let item of CURRENCY_CACHE) {
-                            this.addItem(new sap.extension.m.SelectItem("", {
-                                key: item.code,
-                                text: item.code,
-                                additionalText: item.name,
-                                tooltip: ibas.strings.format("{0} - {1}", item.code, item.name + (item.iso && item.iso !== item.iso ? ibas.strings.format(" ({0})", item.iso) : "")),
-                                default: (deCurrency === item.code || deCurrency === item.iso) ? true : undefined,
-                            }));
-                        }
-                    } else if (CURRENCY_CACHE === undefined) {
-                        CURRENCY_CACHE = null;
-                        let boRepository: accounting.bo.BORepositoryAccounting = new accounting.bo.BORepositoryAccounting();
-                        boRepository.fetchCurrency({
-                            criteria: [
-                                new ibas.Condition(accounting.bo.Currency.PROPERTY_ACTIVATED_NAME, ibas.emConditionOperation.EQUAL, ibas.emYesNo.YES)
-                            ],
-                            onCompleted: (opRslt) => {
-                                CURRENCY_CACHE = new ibas.ArrayList<accounting.bo.Currency>();
-                                if (opRslt.resultObjects.length > 0) {
-                                    for (let item of opRslt.resultObjects) {
-                                        CURRENCY_CACHE.add(item);
-                                    }
-                                    this.loadItems();
-                                }
-                            }
-                        });
-                    } else if (CURRENCY_CACHE === null) {
-                        setTimeout(() => {
-                            this.loadItems();
-                        }, 100);
-                    }
-                    return this;
-                },
-                applySettings(this: CurrencySelect, mSettings: any): CurrencySelect {
-                    if (ibas.objects.isNull(mSettings?.showSecondaryValues)) {
-                        if (!mSettings) {
-                            mSettings = {};
-                        }
-                        mSettings.showSecondaryValues = true;
-                    }
-                    sap.extension.m.Select.prototype.applySettings.call(this, mSettings);
-                    return this;
-                },
-            });
-            let CURRENCY_CACHE: ibas.IList<accounting.bo.Currency> = undefined;
             sap.m.Text.extend("materials.ui.component.InventoryQuantityText", {
                 metadata: {
                     properties: {

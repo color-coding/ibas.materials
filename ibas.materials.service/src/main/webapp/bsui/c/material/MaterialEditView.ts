@@ -901,10 +901,11 @@ namespace materials {
                                                         }),
                                                     }),
                                                     new sap.m.Label("", { text: ibas.i18n.prop("bo_material_purchasetaxgroup") }),
-                                                    new component.TaxGroupInput("", {
-                                                        criteria: [
-                                                            new ibas.Condition(accounting.bo.TaxGroup.PROPERTY_CATEGORY_NAME, ibas.emConditionOperation.EQUAL, accounting.bo.emTaxGroupCategory.INPUT)
-                                                        ]
+                                                    new sap.extension.m.SelectionInput("", {
+                                                        repository: accounting.bo.BORepositoryAccounting,
+                                                        dataInfo: { type: accounting.bo.TaxGroup, key: "Code", text: "Name" },
+                                                        showValueHelp: true,
+                                                        criteria: [new ibas.Condition(accounting.bo.TaxGroup.PROPERTY_CATEGORY_NAME, ibas.emConditionOperation.EQUAL, accounting.bo.emTaxGroupCategory.INPUT)]
                                                     }).bindProperty("bindingValue", {
                                                         path: "purchaseTaxGroup",
                                                         type: new sap.extension.data.Alphanumeric({
@@ -1114,10 +1115,11 @@ namespace materials {
                                                         }),
                                                     }),
                                                     new sap.m.Label("", { text: ibas.i18n.prop("bo_material_salestaxgroup") }),
-                                                    new component.TaxGroupInput("", {
-                                                        criteria: [
-                                                            new ibas.Condition(accounting.bo.TaxGroup.PROPERTY_CATEGORY_NAME, ibas.emConditionOperation.EQUAL, accounting.bo.emTaxGroupCategory.OUTPUT)
-                                                        ]
+                                                    new sap.extension.m.SelectionInput("", {
+                                                        repository: accounting.bo.BORepositoryAccounting,
+                                                        dataInfo: { type: accounting.bo.TaxGroup, key: "Code", text: "Name" },
+                                                        showValueHelp: true,
+                                                        criteria: [new ibas.Condition(accounting.bo.TaxGroup.PROPERTY_CATEGORY_NAME, ibas.emConditionOperation.EQUAL, accounting.bo.emTaxGroupCategory.OUTPUT)]
                                                     }).bindProperty("bindingValue", {
                                                         path: "salesTaxGroup",
                                                         type: new sap.extension.data.Alphanumeric({

@@ -45,11 +45,6 @@ declare namespace materials {
                 setTypeProperty(value: string): BusinessPartnerText;
             }
             /**
-             * 税收组-输入框
-             */
-            class TaxGroupInput extends sap.extension.m.SelectionInput {
-            }
-            /**
              * 物料规格-输入框
              */
             class SpecificationInput extends sap.extension.core.EditableControl {
@@ -79,11 +74,6 @@ declare namespace materials {
              */
             class Splitter extends sap.ui.layout.Splitter {
 
-            }
-            /**
-             * 货币-选择框
-             */
-            class CurrencySelect extends sap.extension.m.Select {
             }
             class InventoryQuantityText extends sap.m.Text {
                 /** 获取-产品编号 */
