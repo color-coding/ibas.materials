@@ -135,6 +135,20 @@ namespace materials {
                                 width: "14rem",
                             }),
                             new sap.extension.table.DataColumn("", {
+                                label: ibas.i18n.prop("bo_businesspartnermaterialcatalog_dataowner"),
+                                template: new sap.extension.m.UserText("", {}).bindProperty("bindingValue", {
+                                    path: "dataOwner",
+                                    type: new sap.extension.data.Alphanumeric()
+                                })
+                            }),
+                            new sap.extension.table.DataColumn("", {
+                                label: ibas.i18n.prop("bo_businesspartnermaterialcatalog_organization"),
+                                template: new sap.extension.m.OrganizationText("", {}).bindProperty("bindingValue", {
+                                    path: "organization",
+                                    type: new sap.extension.data.Alphanumeric()
+                                })
+                            }),
+                            new sap.extension.table.DataColumn("", {
                                 label: ibas.i18n.prop("bo_businesspartnermaterialcatalog_remarks"),
                                 template: new sap.extension.m.Input("", {
                                 }).bindProperty("bindingValue", {

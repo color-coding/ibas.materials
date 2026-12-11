@@ -113,6 +113,17 @@ namespace materials {
                                             return false;
                                         }
                                     }),
+                                    new sap.extension.m.UserObjectAttribute("", {
+                                        title: ibas.i18n.prop("bo_materialpricelist_dataowner"),
+                                        bindingValue: {
+                                            path: "dataOwner",
+                                            type: new sap.extension.data.Alphanumeric()
+                                        }
+                                    }),
+                                    new sap.extension.m.OrganizationObjectAttribute("", {
+                                        title: ibas.i18n.prop("bo_materialpricelist_organization"),
+                                        bindingValue: { path: "organization", type: new sap.extension.data.Alphanumeric() }
+                                    }),
                                     new sap.extension.m.ObjectAttribute("", {
                                         title: ibas.i18n.prop("bo_materialpricelist_remarks"),
                                         bindingValue: {
