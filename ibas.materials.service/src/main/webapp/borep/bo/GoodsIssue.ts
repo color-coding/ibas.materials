@@ -9,7 +9,6 @@ namespace materials {
     export namespace bo {
         /** 库存发货 */
         export class GoodsIssue extends ibas.BODocument<GoodsIssue> implements IGoodsIssue {
-
             /** 业务对象编码 */
             static BUSINESS_OBJECT_CODE: string = BO_CODE_GOODSISSUE;
             /** 构造函数 */
@@ -447,12 +446,12 @@ namespace materials {
             reset(): void {
                 super.reset();
                 this.documentStatus = ibas.emDocumentStatus.RELEASED;
-                this.goodsIssueLines.forEach(c => c.lineStatus = ibas.emDocumentStatus.RELEASED);
+                this.goodsIssueLines.forEach((c) => (c.lineStatus = ibas.emDocumentStatus.RELEASED));
             }
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算项目-行总计
-                    new ibas.BusinessRuleSumElements(GoodsIssue.PROPERTY_DOCUMENTTOTAL_NAME, GoodsIssue.PROPERTY_GOODSISSUELINES_NAME, GoodsIssueLine.PROPERTY_LINETOTAL_NAME),
+                    new ibas.BusinessRuleSumElements(GoodsIssue.PROPERTY_DOCUMENTTOTAL_NAME, GoodsIssue.PROPERTY_GOODSISSUELINES_NAME, GoodsIssueLine.PROPERTY_LINETOTAL_NAME)
                 ];
             }
         }
@@ -501,7 +500,6 @@ namespace materials {
 
         /** 库存发货-行 */
         export class GoodsIssueLine extends ibas.BODocumentLine<GoodsIssueLine> implements IGoodsIssueLine {
-
             /** 构造函数 */
             constructor() {
                 super();
@@ -1010,16 +1008,16 @@ namespace materials {
                 bo.baseMaterial(this, source);
             }
 
+            /**
+             * 注册行金额计算规则，使用乘法规则的运算精度。
+             * @returns 本行的业务规则
+             */
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算总计 = 数量 * 价格
-                    new ibas.BusinessRuleMultiplication(
-                        GoodsIssueLine.PROPERTY_LINETOTAL_NAME, GoodsIssueLine.PROPERTY_QUANTITY_NAME, GoodsIssueLine.PROPERTY_PRICE_NAME
-                        , ibas.config.get(ibas.CONFIG_ITEM_DECIMAL_PLACES_SUM)),
+                    new ibas.BusinessRuleMultiplication(GoodsIssueLine.PROPERTY_LINETOTAL_NAME, GoodsIssueLine.PROPERTY_QUANTITY_NAME, GoodsIssueLine.PROPERTY_PRICE_NAME)
                 ];
             }
-
         }
-
     }
 }

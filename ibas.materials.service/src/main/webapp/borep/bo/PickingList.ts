@@ -800,10 +800,14 @@ namespace materials {
                 this.pickingStatus = bo.emPickingStatus.RELEASED;
                 this.uomRate = 1;
             }
+            /**
+             * 注册拣配数量与库存单位数量的双向换算规则。
+             * @returns 拣配清单行的业务规则
+             */
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算库存单位数量 = 换算率 * 数量
-                    new ibas.BusinessRuleMultiplicativeDeductionEx(
+                    new ibas.BusinessRuleMultiplicativeDeduction(
                         PickingListLine.PROPERTY_QUANTITY_NAME,
                         PickingListLine.PROPERTY_UOMRATE_NAME,
                         PickingListLine.PROPERTY_INVENTORYQUANTITY_NAME

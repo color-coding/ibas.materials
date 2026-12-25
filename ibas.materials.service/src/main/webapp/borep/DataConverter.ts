@@ -625,16 +625,21 @@ namespace materials {
             quantity: string;
             /** 换算率 */
             uomRate: string;
-            /** 计算规则 */
+            /**
+             * 按业务数量和换算率计算库存数量，库存数量变化时反推换算率。
+             * @param context 本条规则的输入、触发来源和计算结果
+             */
             protected compute(context: ibas.BusinessRuleContextCommon): void {
-                let uomRate: number = ibas.numbers.valueOf(context.inputValues.get(this.uomRate));
-                let quantity: number = ibas.numbers.valueOf(context.inputValues.get(this.quantity));
-                let inventoryQuantity: number = ibas.numbers.valueOf(context.inputValues.get(this.inventoryQuantity));
+                const triggers =
+                    context.trigger instanceof ibas.BusinessRuleContext ? Array.from(context.trigger.getOutputNames()) : (context.trigger?.split(ibas.DATA_SEPARATOR) ?? []);
+                let uomRate: number = ibas.numbers.valueOf(context.getInputValue(this.uomRate));
+                let quantity: number = ibas.numbers.valueOf(context.getInputValue(this.quantity));
+                let inventoryQuantity: number = ibas.numbers.valueOf(context.getInputValue(this.inventoryQuantity));
                 if (uomRate <= 0) {
                     uomRate = 1;
-                    context.outputValues.set(this.uomRate, uomRate);
+                    context.setOutputValue(this.uomRate, uomRate);
                 }
-                if (ibas.strings.equalsIgnoreCase(context.trigger, this.inventoryQuantity)) {
+                if (triggers.some((name) => ibas.strings.equalsIgnoreCase(name, this.inventoryQuantity))) {
                     // 输入库存单位数量，反推率
                     if (uomRate > 0 && (inventoryQuantity === 0 || quantity === 0)) {
                         // 0数据不完整
@@ -644,14 +649,14 @@ namespace materials {
                     if (ibas.numbers.isApproximated(uomRate, result, DECIMAL_PLACES_RATE)) {
                         return;
                     }
-                    context.outputValues.set(this.uomRate, ibas.numbers.round(result, TRUNCATE_DECIMALS ? DECIMAL_PLACES_RATE : undefined));
+                    context.setOutputValue(this.uomRate, ibas.numbers.round(result, TRUNCATE_DECIMALS ? DECIMAL_PLACES_RATE : undefined));
                 } else {
                     // 数量及率触发，不近似比较
                     let result: number = quantity * uomRate;
                     if (ibas.numbers.isApproximated(inventoryQuantity, result, DECIMAL_PLACES_QUANTITY)) {
                         return;
                     }
-                    context.outputValues.set(this.inventoryQuantity, ibas.numbers.round(result, TRUNCATE_DECIMALS ? DECIMAL_PLACES_QUANTITY : undefined));
+                    context.setOutputValue(this.inventoryQuantity, ibas.numbers.round(result, TRUNCATE_DECIMALS ? DECIMAL_PLACES_QUANTITY : undefined));
                 }
             }
         }

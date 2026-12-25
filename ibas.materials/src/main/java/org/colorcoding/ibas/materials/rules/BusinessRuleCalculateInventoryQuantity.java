@@ -2,8 +2,8 @@ package org.colorcoding.ibas.materials.rules;
 
 import java.math.BigDecimal;
 
-import org.colorcoding.ibas.bobas.core.IPropertyInfo;
 import org.colorcoding.ibas.bobas.common.Decimals;
+import org.colorcoding.ibas.bobas.core.IPropertyInfo;
 import org.colorcoding.ibas.bobas.rule.BusinessRuleCommon;
 
 public class BusinessRuleCalculateInventoryQuantity extends BusinessRuleCommon {
@@ -63,35 +63,40 @@ public class BusinessRuleCalculateInventoryQuantity extends BusinessRuleCommon {
 		this.uomRate = uomRate;
 	}
 
+	/**
+	 * 根据换算率换算业务数量与库存数量，非正换算率按一处理。
+	 *
+	 * @param context 提供两种数量和换算率，接收换算结果
+	 */
 	@Override
 	protected void execute(BusinessRuleContext context) throws Exception {
-		BigDecimal uomRate = (BigDecimal) context.getInputValues().get(this.getUOMRate());
+		BigDecimal uomRate = context.getInputValue(this.getUOMRate());
 		if (uomRate == null) {
 			uomRate = Decimals.VALUE_ZERO;
 		}
 		if (Decimals.VALUE_ZERO.compareTo(uomRate) >= 0) {
 			uomRate = Decimals.VALUE_ONE;
-			context.getOutputValues().put(this.getUOMRate(), uomRate);
+			context.setOutputValue(this.getUOMRate(), uomRate);
 		}
-		BigDecimal quantity = (BigDecimal) context.getInputValues().get(this.getQuantity());
+		BigDecimal quantity = context.getInputValue(this.getQuantity());
 		if (quantity == null) {
 			quantity = Decimals.VALUE_ZERO;
 		}
-		BigDecimal inventoryQuantity = (BigDecimal) context.getInputValues().get(this.getInventoryQuantity());
+		BigDecimal inventoryQuantity = context.getInputValue(this.getInventoryQuantity());
 		if (inventoryQuantity == null) {
 			inventoryQuantity = Decimals.VALUE_ZERO;
 		}
 		if (Decimals.VALUE_ZERO.compareTo(inventoryQuantity) == 0 && Decimals.VALUE_ZERO.compareTo(quantity) != 0) {
 			inventoryQuantity = Decimals.multiply(quantity, uomRate);
-			context.getOutputValues().put(this.getInventoryQuantity(), inventoryQuantity);
+			context.setOutputValue(this.getInventoryQuantity(), inventoryQuantity);
 		} else if (Decimals.VALUE_ZERO.compareTo(quantity) == 0 && Decimals.VALUE_ZERO.compareTo(inventoryQuantity) != 0) {
 			quantity = Decimals.divide(inventoryQuantity, uomRate);
-			context.getOutputValues().put(this.getQuantity(), quantity);
+			context.setOutputValue(this.getQuantity(), quantity);
 		} else {
 			BigDecimal result = Decimals.multiply(quantity, uomRate);
 			if (Decimals.VALUE_ONE
 					.compareTo(result.subtract(inventoryQuantity).abs().multiply(Decimals.VALUE_ONE.add(Decimals.VALUE_ONE))) <= 0) {
-				context.getOutputValues().put(this.getInventoryQuantity(), result);
+				context.setOutputValue(this.getInventoryQuantity(), result);
 			}
 		}
 	}

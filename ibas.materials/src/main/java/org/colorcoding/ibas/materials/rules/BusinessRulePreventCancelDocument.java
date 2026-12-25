@@ -50,13 +50,19 @@ public class BusinessRulePreventCancelDocument extends BusinessRuleCommon {
 		this.status = status;
 	}
 
+	/**
+	 * 禁止取消处于计划状态的单据。
+	 *
+	 * @param context 提供当前取消标志和单据状态
+	 * @throws Exception 单据处于计划状态且请求取消时抛出
+	 */
 	@Override
 	protected void execute(BusinessRuleContext context) throws Exception {
-		emYesNo cancel = (emYesNo) context.getInputValues().get(this.getCancel());
+		emYesNo cancel = context.getInputValue(this.getCancel());
 		if (cancel == null) {
 			cancel = emYesNo.NO;
 		}
-		emDocumentStatus status = (emDocumentStatus) context.getInputValues().get(this.getStatus());
+		emDocumentStatus status = context.getInputValue(this.getStatus());
 		if (status == null) {
 			status = emDocumentStatus.PLANNED;
 		}

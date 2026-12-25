@@ -2,8 +2,8 @@ package org.colorcoding.ibas.materials.rules;
 
 import java.math.BigDecimal;
 
-import org.colorcoding.ibas.bobas.core.IPropertyInfo;
 import org.colorcoding.ibas.bobas.common.Decimals;
+import org.colorcoding.ibas.bobas.core.IPropertyInfo;
 import org.colorcoding.ibas.bobas.rule.BusinessRuleCommon;
 
 /**
@@ -66,17 +66,22 @@ public class BusinessRuleDeductionPriceQtyTotal extends BusinessRuleCommon {
 		this.quantity = quantity;
 	}
 
+	/**
+	 * 根据数量和总计反推单价，数量为零时清零总计。
+	 *
+	 * @param context 提供总计、单价和数量，接收调整后的单价或总计
+	 */
 	@Override
 	protected void execute(BusinessRuleContext context) throws Exception {
-		BigDecimal total = (BigDecimal) context.getInputValues().get(this.getTotal());
+		BigDecimal total = context.getInputValue(this.getTotal());
 		if (total == null) {
 			total = Decimals.VALUE_ZERO;
 		}
-		BigDecimal price = (BigDecimal) context.getInputValues().get(this.getPrice());
+		BigDecimal price = context.getInputValue(this.getPrice());
 		if (price == null) {
 			price = Decimals.VALUE_ZERO;
 		}
-		BigDecimal quantity = (BigDecimal) context.getInputValues().get(this.getQuantity());
+		BigDecimal quantity = context.getInputValue(this.getQuantity());
 		if (quantity == null) {
 			quantity = Decimals.VALUE_ZERO;
 		}
@@ -84,21 +89,20 @@ public class BusinessRuleDeductionPriceQtyTotal extends BusinessRuleCommon {
 			/** 数量为0，总计等为0 */
 			if (Decimals.VALUE_ZERO.compareTo(total) != 0) {
 				total = Decimals.VALUE_ZERO;
-				context.getOutputValues().put(this.getTotal(), Decimals.VALUE_ZERO);
+				context.setOutputValue(this.getTotal(), Decimals.VALUE_ZERO);
 			}
 		} else {
 			if (Decimals.VALUE_ZERO.compareTo(total) == 0) {
 				total = Decimals.multiply(price, quantity);
-				context.getOutputValues().put(this.getTotal(), total);
+				context.setOutputValue(this.getTotal(), total);
 			} else {
 				BigDecimal result = Decimals.divide(total, quantity);
 				if (Decimals.VALUE_ZERO.compareTo(price) == 0) {
-					context.getOutputValues().put(this.getPrice(), result);
+					context.setOutputValue(this.getPrice(), result);
 				} else {
-					result = result.setScale(price.scale(), Decimals.ROUNDING_MODE_DEFAULT);
 					if (Decimals.VALUE_ONE
 							.compareTo(result.subtract(price).abs().multiply(Decimals.VALUE_ONE.add(Decimals.VALUE_ONE))) <= 0) {
-						context.getOutputValues().put(this.getPrice(), result);
+						context.setOutputValue(this.getPrice(), result);
 					}
 				}
 			}

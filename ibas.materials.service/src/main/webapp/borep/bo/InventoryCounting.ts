@@ -436,12 +436,16 @@ namespace materials {
             reset(): void {
                 super.reset();
                 this.documentStatus = ibas.emDocumentStatus.RELEASED;
-                this.inventoryCountingLines.forEach(c => c.lineStatus = ibas.emDocumentStatus.RELEASED);
+                this.inventoryCountingLines.forEach((c) => (c.lineStatus = ibas.emDocumentStatus.RELEASED));
             }
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算项目-行总计
-                    new ibas.BusinessRuleSumElements(InventoryCounting.PROPERTY_DOCUMENTTOTAL_NAME, InventoryCounting.PROPERTY_INVENTORYCOUNTINGLINES_NAME, InventoryCountingLine.PROPERTY_LINETOTAL_NAME),
+                    new ibas.BusinessRuleSumElements(
+                        InventoryCounting.PROPERTY_DOCUMENTTOTAL_NAME,
+                        InventoryCounting.PROPERTY_INVENTORYCOUNTINGLINES_NAME,
+                        InventoryCountingLine.PROPERTY_LINETOTAL_NAME
+                    )
                 ];
             }
         }
@@ -487,7 +491,6 @@ namespace materials {
                     }
                 }
             }
-
         }
 
         /** 库存盘点-行 */
@@ -913,15 +916,24 @@ namespace materials {
                 this.materialBatches = new MaterialBatchItemCs(this);
                 this.materialSerials = new MaterialSerialItemCs(this);
             }
+            /**
+             * 注册行金额计算规则，使用乘法规则的运算精度。
+             * @returns 本行的业务规则
+             */
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 差额 = 盘点数 - 库存数
                     new ibas.BusinessRuleSubtraction(
-                        InventoryCountingLine.PROPERTY_DIFFERENCE_NAME, InventoryCountingLine.PROPERTY_COUNTQUANTITY_NAME, InventoryCountingLine.PROPERTY_STOCKQUANTITY_NAME),
+                        InventoryCountingLine.PROPERTY_DIFFERENCE_NAME,
+                        InventoryCountingLine.PROPERTY_COUNTQUANTITY_NAME,
+                        InventoryCountingLine.PROPERTY_STOCKQUANTITY_NAME
+                    ),
                     // 计算总计 = 数量 * 价格
                     new ibas.BusinessRuleMultiplication(
-                        InventoryCountingLine.PROPERTY_LINETOTAL_NAME, InventoryCountingLine.PROPERTY_DIFFERENCE_NAME, InventoryCountingLine.PROPERTY_PRICE_NAME
-                        , ibas.config.get(ibas.CONFIG_ITEM_DECIMAL_PLACES_SUM)),
+                        InventoryCountingLine.PROPERTY_LINETOTAL_NAME,
+                        InventoryCountingLine.PROPERTY_DIFFERENCE_NAME,
+                        InventoryCountingLine.PROPERTY_PRICE_NAME
+                    )
                 ];
             }
             /** 属性改变时 */
@@ -945,9 +957,7 @@ namespace materials {
         }
 
         /** 物料批次项目（库存盘点专用） */
-        class MaterialBatchItemC extends MaterialBatchItem {
-
-        }
+        class MaterialBatchItemC extends MaterialBatchItem {}
         /** 物料批次记录集合（库存盘点专用） */
         class MaterialBatchItemCs extends MaterialBatchItems {
             /** 创建并添加子项 */
@@ -972,9 +982,7 @@ namespace materials {
             }
         }
         /** 物料序列项目（库存盘点专用） */
-        class MaterialSerialItemC extends MaterialSerialItem {
-
-        }
+        class MaterialSerialItemC extends MaterialSerialItem {}
         /** 物料序列记录集合（库存盘点专用） */
         class MaterialSerialItemCs extends MaterialSerialItems {
             /** 创建并添加子项 */

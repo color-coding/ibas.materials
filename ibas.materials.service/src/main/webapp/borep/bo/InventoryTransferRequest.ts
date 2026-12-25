@@ -9,7 +9,6 @@ namespace materials {
     export namespace bo {
         /** 库存转储 */
         export class InventoryTransferRequest extends ibas.BODocument<InventoryTransferRequest> implements IInventoryTransferRequest {
-
             /** 业务对象编码 */
             static BUSINESS_OBJECT_CODE: string = BO_CODE_INVENTORYTRANSFERREQUEST;
             /** 构造函数 */
@@ -423,7 +422,6 @@ namespace materials {
                 this.setProperty(InventoryTransferRequest.PROPERTY_BRANCH_NAME, value);
             }
 
-
             /** 映射的属性名称-库存转储-行集合 */
             static PROPERTY_INVENTORYTRANSFERLINES_NAME: string = "InventoryTransferRequestLines";
             /** 获取-库存转储-行集合 */
@@ -448,13 +446,16 @@ namespace materials {
             reset(): void {
                 super.reset();
                 this.documentStatus = ibas.emDocumentStatus.RELEASED;
-                this.inventoryTransferRequestLines.forEach(c => c.lineStatus = ibas.emDocumentStatus.RELEASED);
+                this.inventoryTransferRequestLines.forEach((c) => (c.lineStatus = ibas.emDocumentStatus.RELEASED));
             }
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算项目-行总计
                     new ibas.BusinessRuleSumElements(
-                        InventoryTransferRequest.PROPERTY_DOCUMENTTOTAL_NAME, InventoryTransferRequest.PROPERTY_INVENTORYTRANSFERLINES_NAME, InventoryTransferRequestLine.PROPERTY_LINETOTAL_NAME),
+                        InventoryTransferRequest.PROPERTY_DOCUMENTTOTAL_NAME,
+                        InventoryTransferRequest.PROPERTY_INVENTORYTRANSFERLINES_NAME,
+                        InventoryTransferRequestLine.PROPERTY_LINETOTAL_NAME
+                    )
                 ];
             }
         }
@@ -503,7 +504,6 @@ namespace materials {
 
         /** 库存转储-行 */
         export class InventoryTransferRequestLine extends ibas.BODocumentLine<InventoryTransferRequestLine> implements IInventoryTransferRequestLine {
-
             /** 构造函数 */
             constructor() {
                 super();
@@ -1033,12 +1033,18 @@ namespace materials {
                 bo.baseMaterial(this, source);
             }
 
+            /**
+             * 注册行金额计算规则，使用乘法规则的运算精度。
+             * @returns 本行的业务规则
+             */
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算总计 = 数量 * 价格
                     new ibas.BusinessRuleMultiplication(
-                        InventoryTransferRequestLine.PROPERTY_LINETOTAL_NAME, InventoryTransferRequestLine.PROPERTY_QUANTITY_NAME, InventoryTransferRequestLine.PROPERTY_PRICE_NAME
-                        , ibas.config.get(ibas.CONFIG_ITEM_DECIMAL_PLACES_SUM)),
+                        InventoryTransferRequestLine.PROPERTY_LINETOTAL_NAME,
+                        InventoryTransferRequestLine.PROPERTY_QUANTITY_NAME,
+                        InventoryTransferRequestLine.PROPERTY_PRICE_NAME
+                    )
                 ];
             }
         }

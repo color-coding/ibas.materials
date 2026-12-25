@@ -9,7 +9,6 @@ namespace materials {
     export namespace bo {
         /** 库存转储 */
         export class InventoryTransfer extends ibas.BODocument<InventoryTransfer> implements IInventoryTransfer {
-
             /** 业务对象编码 */
             static BUSINESS_OBJECT_CODE: string = BO_CODE_INVENTORYTRANSFER;
             /** 构造函数 */
@@ -423,7 +422,6 @@ namespace materials {
                 this.setProperty(InventoryTransfer.PROPERTY_BRANCH_NAME, value);
             }
 
-
             /** 映射的属性名称-库存转储-行集合 */
             static PROPERTY_INVENTORYTRANSFERLINES_NAME: string = "InventoryTransferLines";
             /** 获取-库存转储-行集合 */
@@ -448,13 +446,16 @@ namespace materials {
             reset(): void {
                 super.reset();
                 this.documentStatus = ibas.emDocumentStatus.RELEASED;
-                this.inventoryTransferLines.forEach(c => c.lineStatus = ibas.emDocumentStatus.RELEASED);
+                this.inventoryTransferLines.forEach((c) => (c.lineStatus = ibas.emDocumentStatus.RELEASED));
             }
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算项目-行总计
                     new ibas.BusinessRuleSumElements(
-                        InventoryTransfer.PROPERTY_DOCUMENTTOTAL_NAME, InventoryTransfer.PROPERTY_INVENTORYTRANSFERLINES_NAME, InventoryTransferLine.PROPERTY_LINETOTAL_NAME),
+                        InventoryTransfer.PROPERTY_DOCUMENTTOTAL_NAME,
+                        InventoryTransfer.PROPERTY_INVENTORYTRANSFERLINES_NAME,
+                        InventoryTransferLine.PROPERTY_LINETOTAL_NAME
+                    )
                 ];
             }
 
@@ -491,7 +492,6 @@ namespace materials {
                     let nItem: InventoryTransferLine = this.inventoryTransferLines.create();
                     nItem.baseDocument(item);
                 }
-
             }
         }
         const CONFIG_ITEM_ONLY_SET_EXISTING_USER_FIELDS_VALUE: string = "onlySetExistingUserFields";
@@ -540,7 +540,6 @@ namespace materials {
 
         /** 库存转储-行 */
         export class InventoryTransferLine extends ibas.BODocumentLine<InventoryTransferLine> implements IInventoryTransferLine {
-
             /** 构造函数 */
             constructor() {
                 super();
@@ -1114,19 +1113,23 @@ namespace materials {
                 }
             }
 
+            /**
+             * 注册行金额计算规则，使用乘法规则的运算精度。
+             * @returns 本行的业务规则
+             */
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算总计 = 数量 * 价格
                     new ibas.BusinessRuleMultiplication(
-                        InventoryTransferLine.PROPERTY_LINETOTAL_NAME, InventoryTransferLine.PROPERTY_QUANTITY_NAME, InventoryTransferLine.PROPERTY_PRICE_NAME
-                        , ibas.config.get(ibas.CONFIG_ITEM_DECIMAL_PLACES_SUM)),
+                        InventoryTransferLine.PROPERTY_LINETOTAL_NAME,
+                        InventoryTransferLine.PROPERTY_QUANTITY_NAME,
+                        InventoryTransferLine.PROPERTY_PRICE_NAME
+                    )
                 ];
             }
         }
         /** 物料批次项目（库存转储专用） */
-        class MaterialBatchItemT extends MaterialBatchItem {
-
-        }
+        class MaterialBatchItemT extends MaterialBatchItem {}
         /** 物料批次记录集合（库存转储专用） */
         class MaterialBatchItemTs extends MaterialBatchItems {
             /** 创建并添加子项 */
@@ -1151,9 +1154,7 @@ namespace materials {
             }
         }
         /** 物料序列项目（库存转储专用） */
-        class MaterialSerialItemT extends MaterialSerialItem {
-
-        }
+        class MaterialSerialItemT extends MaterialSerialItem {}
         /** 物料序列记录集合（库存转储专用） */
         class MaterialSerialItemTs extends MaterialSerialItems {
             /** 创建并添加子项 */

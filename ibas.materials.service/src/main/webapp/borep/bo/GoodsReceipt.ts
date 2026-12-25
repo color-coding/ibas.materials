@@ -9,7 +9,6 @@ namespace materials {
     export namespace bo {
         /** 库存收货 */
         export class GoodsReceipt extends ibas.BODocument<GoodsReceipt> implements IGoodsReceipt {
-
             /** 业务对象编码 */
             static BUSINESS_OBJECT_CODE: string = BO_CODE_GOODSRECEIPT;
             /** 构造函数 */
@@ -434,7 +433,6 @@ namespace materials {
                 this.setProperty(GoodsReceipt.PROPERTY_GOODSRECEIPTLINES_NAME, value);
             }
 
-
             /** 初始化数据 */
             protected init(): void {
                 this.goodsReceiptLines = new GoodsReceiptLines(this);
@@ -448,13 +446,16 @@ namespace materials {
             reset(): void {
                 super.reset();
                 this.documentStatus = ibas.emDocumentStatus.RELEASED;
-                this.goodsReceiptLines.forEach(c => c.lineStatus = ibas.emDocumentStatus.RELEASED);
+                this.goodsReceiptLines.forEach((c) => (c.lineStatus = ibas.emDocumentStatus.RELEASED));
             }
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算项目-行总计
                     new ibas.BusinessRuleSumElements(
-                        GoodsReceipt.PROPERTY_DOCUMENTTOTAL_NAME, GoodsReceipt.PROPERTY_GOODSRECEIPTLINES_NAME, GoodsReceiptLine.PROPERTY_LINETOTAL_NAME),
+                        GoodsReceipt.PROPERTY_DOCUMENTTOTAL_NAME,
+                        GoodsReceipt.PROPERTY_GOODSRECEIPTLINES_NAME,
+                        GoodsReceiptLine.PROPERTY_LINETOTAL_NAME
+                    )
                 ];
             }
         }
@@ -502,7 +503,6 @@ namespace materials {
         }
         /** 库存收货-行 */
         export class GoodsReceiptLine extends ibas.BODocumentLine<GoodsReceiptLine> implements IGoodsReceiptLine {
-
             /** 构造函数 */
             constructor() {
                 super();
@@ -1010,15 +1010,16 @@ namespace materials {
                 bo.baseMaterial(this, source);
             }
 
+            /**
+             * 注册行金额计算规则，使用乘法规则的运算精度。
+             * @returns 本行的业务规则
+             */
             protected registerRules(): ibas.IBusinessRule[] {
                 return [
                     // 计算总计 = 数量 * 价格
-                    new ibas.BusinessRuleMultiplication(
-                        GoodsReceiptLine.PROPERTY_LINETOTAL_NAME, GoodsReceiptLine.PROPERTY_QUANTITY_NAME, GoodsReceiptLine.PROPERTY_PRICE_NAME
-                        , ibas.config.get(ibas.CONFIG_ITEM_DECIMAL_PLACES_SUM)),
+                    new ibas.BusinessRuleMultiplication(GoodsReceiptLine.PROPERTY_LINETOTAL_NAME, GoodsReceiptLine.PROPERTY_QUANTITY_NAME, GoodsReceiptLine.PROPERTY_PRICE_NAME)
                 ];
             }
-
         }
     }
 }
